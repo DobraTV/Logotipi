@@ -20,7 +20,7 @@ class BackendTester:
         self.auth_token = None
         self.test_user_data = {
             "email": "john.doe@mpwrmedia.com",
-            "password": "SecurePass123!",
+            "password": "SecurePass123",
             "first_name": "John",
             "last_name": "Doe",
             "phone": "+1234567890"

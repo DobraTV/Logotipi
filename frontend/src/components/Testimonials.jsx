@@ -1,7 +1,8 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { Card, CardContent } from './ui/card';
-import { Star, Quote } from 'lucide-react';
-import { mockTestimonials } from '../data/mock';
+import { Star, Quote, Loader2 } from 'lucide-react';
+import { testimonialsAPI } from '../services/api';
+import { useToast } from '../hooks/use-toast';
 
 const Testimonials = () => {
   return (

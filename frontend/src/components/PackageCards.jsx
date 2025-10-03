@@ -147,6 +147,13 @@ const PackageCards = () => {
           </p>
         </div>
       </div>
+
+      {/* Payment Modal */}
+      <PaymentModal
+        isOpen={showPaymentModal}
+        onClose={() => setShowPaymentModal(false)}
+        selectedPackage={selectedPackage}
+      />
     </section>
   );
 };

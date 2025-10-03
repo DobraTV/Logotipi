@@ -1,8 +1,18 @@
 import React, { useState } from 'react';
 import { Button } from './ui/button';
-import { Menu, X, Tv, User, ShoppingCart } from 'lucide-react';
-import { mockNavigation } from '../data/mock';
+import { Menu, X, Tv, User, ShoppingCart, LogOut } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { useAuth } from '../contexts/AuthContext';
+import AuthModal from './AuthModal';
+
+const navigation = [
+  { name: 'Home', href: '/' },
+  { name: 'Packages', href: '/packages' },
+  { name: 'Channels', href: '/channels' },
+  { name: 'Products', href: '/products' },
+  { name: 'Support', href: '/support' },
+  { name: 'Contact', href: '/contact' }
+];
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);

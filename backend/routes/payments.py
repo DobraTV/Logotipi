@@ -16,16 +16,12 @@ stripe_api_key = os.environ.get("STRIPE_API_KEY")
 @router.post("/checkout/session")
 async def create_checkout_session(
     request: CheckoutRequest,
-    db: AsyncIOMotorDatabase = Depends(get_database),
-    current_user: Optional[UserResponse] = None
+    db: AsyncIOMotorDatabase = Depends(get_database)
 ):
     """Create a Stripe checkout session."""
     try:
-        # Try to get current user if authenticated
-        try:
-            current_user = await get_current_active_user(db)
-        except:
-            current_user = None
+        # For now, we'll work without authentication for testing
+        current_user = None
         
         # Determine what we're purchasing
         amount = None

@@ -106,7 +106,10 @@ const ProductShowcase = () => {
               </CardContent>
 
               <CardFooter>
-                <Button className="w-full bg-gradient-to-r from-red-600 to-orange-500 hover:from-red-700 hover:to-orange-600 text-white font-semibold py-6">
+                <Button 
+                  onClick={() => handleSelectProduct(product)}
+                  className="w-full bg-gradient-to-r from-red-600 to-orange-500 hover:from-red-700 hover:to-orange-600 text-white font-semibold py-6"
+                >
                   Order Now
                 </Button>
               </CardFooter>

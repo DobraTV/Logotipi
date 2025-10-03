@@ -8,6 +8,49 @@ import PaymentModal from './PaymentModal';
 import { useToast } from '../hooks/use-toast';
 
 const PackageCards = () => {
+  const [packages, setPackages] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [selectedPackage, setSelectedPackage] = useState(null);
+  const [showPaymentModal, setShowPaymentModal] = useState(false);
+  const { toast } = useToast();
+
+  useEffect(() => {
+    fetchPackages();
+  }, []);
+
+  const fetchPackages = async () => {
+    try {
+      const response = await packagesAPI.getAll();
+      setPackages(response.data);
+    } catch (error) {
+      console.error('Error fetching packages:', error);
+      toast({
+        title: "Error",
+        description: "Failed to load packages. Please try again.",
+        variant: "destructive",
+      });
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleSelectPackage = (pkg) => {
+    setSelectedPackage(pkg);
+    setShowPaymentModal(true);
+  };
+
+  if (loading) {
+    return (
+      <section className="py-20 bg-gray-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex justify-center items-center h-64">
+            <Loader2 className="w-8 h-8 animate-spin text-red-600" />
+          </div>
+        </div>
+      </section>
+    );
+  }
+
   return (
     <section className="py-20 bg-gray-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -27,7 +70,7 @@ const PackageCards = () => {
 
         {/* Package Cards */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {mockPackages.map((pkg) => (
+          {packages.map((pkg) => (
             <Card key={pkg.id} className={`relative transition-all duration-300 hover:shadow-xl ${
               pkg.popular 
                 ? 'border-2 border-red-500 shadow-lg scale-105 bg-white' 

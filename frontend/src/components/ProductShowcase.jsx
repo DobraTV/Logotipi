@@ -1,9 +1,11 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from './ui/card';
 import { Button } from './ui/button';
 import { Badge } from './ui/badge';
-import { Tv, Wifi, Monitor, Zap } from 'lucide-react';
-import { mockProducts } from '../data/mock';
+import { Tv, Wifi, Monitor, Zap, Loader2 } from 'lucide-react';
+import { productsAPI } from '../services/api';
+import PaymentModal from './PaymentModal';
+import { useToast } from '../hooks/use-toast';
 
 const ProductShowcase = () => {
   return (

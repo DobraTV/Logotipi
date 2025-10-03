@@ -11,7 +11,7 @@ from database import get_database
 from database import get_database
 
 # Password hashing
-pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
+pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto", bcrypt__rounds=12)
 
 # JWT settings
 SECRET_KEY = os.environ.get("JWT_SECRET_KEY")

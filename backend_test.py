@@ -186,7 +186,7 @@ class BackendTester:
             # Check if user already exists
             if status == 400 and "already registered" in str(data).lower():
                 self.log_test("User Registration (/api/auth/register)", True, f"User already exists (expected for repeated tests)")
-                return True
+                return False  # Return False so we try login
             else:
                 self.log_test("User Registration (/api/auth/register)", False, f"Status: {status}", data)
         return False

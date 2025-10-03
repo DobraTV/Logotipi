@@ -46,13 +46,40 @@ const Header = () => {
 
           {/* Desktop Actions */}
           <div className="hidden md:flex items-center space-x-4">
-            <Button variant="ghost" size="sm" className="text-gray-700 hover:text-red-600">
-              <User className="w-4 h-4 mr-2" />
-              Sign In
-            </Button>
-            <Button className="bg-gradient-to-r from-red-600 to-orange-500 hover:from-red-700 hover:to-orange-600 text-white">
-              Get Started
-            </Button>
+            {isAuthenticated ? (
+              <>
+                <span className="text-sm text-gray-700">
+                  Welcome, {user?.first_name}
+                </span>
+                <Button 
+                  variant="ghost" 
+                  size="sm" 
+                  className="text-gray-700 hover:text-red-600"
+                  onClick={logout}
+                >
+                  <LogOut className="w-4 h-4 mr-2" />
+                  Sign Out
+                </Button>
+              </>
+            ) : (
+              <>
+                <Button 
+                  variant="ghost" 
+                  size="sm" 
+                  className="text-gray-700 hover:text-red-600"
+                  onClick={() => setShowAuthModal(true)}
+                >
+                  <User className="w-4 h-4 mr-2" />
+                  Sign In
+                </Button>
+                <Button 
+                  className="bg-gradient-to-r from-red-600 to-orange-500 hover:from-red-700 hover:to-orange-600 text-white"
+                  onClick={() => setShowAuthModal(true)}
+                >
+                  Get Started
+                </Button>
+              </>
+            )}
           </div>
 
           {/* Mobile menu button */}

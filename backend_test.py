@@ -306,8 +306,8 @@ class BackendTester:
         
         # Test authentication
         registration_success = await self.test_user_registration()
-        if not registration_success:
-            # Try login if registration failed (user might already exist)
+        if not registration_success or not self.auth_token:
+            # Try login if registration failed (user might already exist) or no token received
             await self.test_user_login()
         
         # Test payment endpoints

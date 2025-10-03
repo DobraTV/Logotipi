@@ -76,7 +76,7 @@ async def get_current_user(credentials: HTTPAuthorizationCredentials = Depends(s
     except JWTError:
         raise credentials_exception
 
-async def get_current_active_user(db: AsyncIOMotorDatabase, current_user: dict = Depends(get_current_user)) -> UserResponse:
+async def get_current_active_user(current_user: dict = Depends(get_current_user), db: AsyncIOMotorDatabase = Depends(get_database)) -> UserResponse:
     """Get current active user from database."""
     user = await get_user_by_id(db, current_user["user_id"])
     if user is None:

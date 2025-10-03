@@ -110,13 +110,47 @@ const Header = () => {
                 </Link>
               ))}
               <div className="pt-4 border-t border-gray-100 space-y-3">
-                <Button variant="ghost" className="w-full justify-start text-gray-700 hover:text-red-600">
-                  <User className="w-4 h-4 mr-2" />
-                  Sign In
-                </Button>
-                <Button className="w-full bg-gradient-to-r from-red-600 to-orange-500 hover:from-red-700 hover:to-orange-600 text-white">
-                  Get Started
-                </Button>
+                {isAuthenticated ? (
+                  <>
+                    <div className="text-sm text-gray-700 px-3 py-2">
+                      Welcome, {user?.first_name}
+                    </div>
+                    <Button 
+                      variant="ghost" 
+                      className="w-full justify-start text-gray-700 hover:text-red-600"
+                      onClick={() => {
+                        logout();
+                        setIsMenuOpen(false);
+                      }}
+                    >
+                      <LogOut className="w-4 h-4 mr-2" />
+                      Sign Out
+                    </Button>
+                  </>
+                ) : (
+                  <>
+                    <Button 
+                      variant="ghost" 
+                      className="w-full justify-start text-gray-700 hover:text-red-600"
+                      onClick={() => {
+                        setShowAuthModal(true);
+                        setIsMenuOpen(false);
+                      }}
+                    >
+                      <User className="w-4 h-4 mr-2" />
+                      Sign In
+                    </Button>
+                    <Button 
+                      className="w-full bg-gradient-to-r from-red-600 to-orange-500 hover:from-red-700 hover:to-orange-600 text-white"
+                      onClick={() => {
+                        setShowAuthModal(true);
+                        setIsMenuOpen(false);
+                      }}
+                    >
+                      Get Started
+                    </Button>
+                  </>
+                )}
               </div>
             </nav>
           </div>

@@ -112,6 +112,7 @@ const PackageCards = () => {
 
               <CardFooter className="pt-6">
                 <Button 
+                  onClick={() => handleSelectPackage(pkg)}
                   className={`w-full py-6 font-semibold transition-all duration-300 ${
                     pkg.popular 
                       ? 'bg-gradient-to-r from-red-600 to-orange-500 hover:from-red-700 hover:to-orange-600 text-white shadow-lg hover:shadow-xl'

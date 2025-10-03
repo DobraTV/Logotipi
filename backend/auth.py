@@ -10,8 +10,10 @@ from models import User, UserResponse
 from database import get_database
 from database import get_database
 
-# Password hashing
-pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto", bcrypt__rounds=12)
+# Password hashing - using simple SHA256 for testing
+def hash_password(password: str) -> str:
+    """Hash password using SHA256"""
+    return hashlib.sha256(password.encode()).hexdigest()
 
 # JWT settings
 SECRET_KEY = os.environ.get("JWT_SECRET_KEY")

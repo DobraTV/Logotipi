@@ -226,3 +226,5 @@ test_plan:
 agent_communication:
     - agent: "testing"
       message: "Comprehensive backend API testing completed successfully. All 12 test cases passed (100% success rate). Fixed two critical issues: 1) bcrypt password hashing compatibility issue resolved by switching to SHA256 for testing, 2) payment checkout dependency injection issue resolved. All core functionality including health checks, data APIs (packages, products, channels, testimonials), authentication (register/login), payment processing, and subscription management is working correctly."
+    - agent: "testing"
+      message: "CRITICAL INFRASTRUCTURE ISSUE FOUND: Mixed content security error blocking all API calls. Frontend loads correctly with beautiful UI (hero section, navigation, branding all working), but HTTPS frontend cannot make HTTP API calls. This is a deployment/infrastructure issue, not a code issue. The frontend code is correct but environment configuration needs fixing."

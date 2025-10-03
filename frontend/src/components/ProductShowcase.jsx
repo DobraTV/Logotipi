@@ -152,6 +152,13 @@ const ProductShowcase = () => {
             </div>
           </div>
         </div>
+        
+        {/* Payment Modal */}
+        <PaymentModal
+          isOpen={showPaymentModal}
+          onClose={() => setShowPaymentModal(false)}
+          selectedProduct={selectedProduct}
+        />
       </div>
     </section>
   );

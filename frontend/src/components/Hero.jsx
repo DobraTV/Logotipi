@@ -70,14 +70,14 @@ const Hero = () => {
               {/* TV Screen */}
               <div className="bg-black rounded-lg aspect-video relative overflow-hidden">
                 <img 
-                  src="https://images.unsplash.com/photo-1522869635100-9f4c5e86aa37?w=600&h=400&fit=crop" 
-                  alt="Entertainment content"
+                  src="https://images.unsplash.com/photo-1758577515339-93872db0d37e?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2Mzl8MHwxfHNlYXJjaHwyfHxzdHJlYW1pbmclMjBpbnRlcmZhY2V8ZW58MHx8fHwxNzU5NTAzNTg1fDA&ixlib=rb-4.1.0&q=85&w=600&h=400&fit=crop" 
+                  alt="mPWR Media TV Streaming Interface"
                   className="w-full h-full object-cover"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
                 <div className="absolute bottom-4 left-4 text-white">
-                  <div className="text-sm opacity-75">Now Playing</div>
-                  <div className="text-lg font-semibold">Premium Content</div>
+                  <div className="text-sm opacity-75">Now Streaming</div>
+                  <div className="text-lg font-semibold">mPWR Media TV</div>
                 </div>
                 <div className="absolute top-4 right-4">
                   <div className="bg-red-600 text-white px-2 py-1 rounded text-xs font-medium">

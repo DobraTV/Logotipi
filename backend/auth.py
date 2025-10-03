@@ -8,6 +8,7 @@ from motor.motor_asyncio import AsyncIOMotorDatabase
 import os
 from models import User, UserResponse
 from database import get_database
+from database import get_database
 
 # Password hashing
 pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")

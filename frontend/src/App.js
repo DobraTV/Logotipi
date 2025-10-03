@@ -28,19 +28,23 @@ const Home = () => {
 
 function App() {
   return (
-    <div className="App">
-      <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/packages" element={<Home />} />
-          <Route path="/channels" element={<Home />} />
-          <Route path="/products" element={<Home />} />
-          <Route path="/support" element={<Home />} />
-          <Route path="/contact" element={<Home />} />
-        </Routes>
-      </BrowserRouter>
-      <Toaster />
-    </div>
+    <AuthProvider>
+      <div className="App">
+        <BrowserRouter>
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/packages" element={<Home />} />
+            <Route path="/channels" element={<Home />} />
+            <Route path="/products" element={<Home />} />
+            <Route path="/support" element={<Home />} />
+            <Route path="/contact" element={<Home />} />
+            <Route path="/payment-success" element={<PaymentSuccess />} />
+            <Route path="/payment-canceled" element={<Home />} />
+          </Routes>
+        </BrowserRouter>
+        <Toaster />
+      </div>
+    </AuthProvider>
   );
 }
 

@@ -1,0 +1,145 @@
+import React, { useState, useEffect } from 'react';
+import Header from '../components/Header';
+import Footer from '../components/Footer';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../components/ui/card';
+import { Badge } from '../components/ui/badge';
+import { channelsAPI, packagesAPI } from '../services/api';
+import { useToast } from '../hooks/use-toast';
+import { Loader2, Tv, Play } from 'lucide-react';
+
+const Channels = () => {
+  const [channels, setChannels] = useState([]);
+  const [packages, setPackages] = useState([]);
+  const [selectedPackage, setSelectedPackage] = useState('all');
+  const [loading, setLoading] = useState(true);
+  const { toast } = useToast();
+
+  useEffect(() => {
+    fetchData();
+  }, []);
+
+  const fetchData = async () => {
+    try {
+      const [channelsResponse, packagesResponse] = await Promise.all([
+        channelsAPI.getAll(),
+        packagesAPI.getAll()
+      ]);
+      setChannels(channelsResponse.data);
+      setPackages(packagesResponse.data);
+    } catch (error) {
+      console.error('Error fetching data:', error);
+      toast({
+        title: "Error",
+        description: "Failed to load channels. Please try again.",
+        variant: "destructive",
+      });
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const filteredChannels = selectedPackage === 'all' 
+    ? channels 
+    : channels.filter(channel => channel.package_ids.includes(selectedPackage));
+
+  if (loading) {
+    return (
+      <div className="min-h-screen bg-white">
+        <Header />
+        <div className="flex justify-center items-center h-64">
+          <Loader2 className="w-8 h-8 animate-spin text-red-600" />
+        </div>
+        <Footer />
+      </div>
+    );
+  }
+
+  return (
+    <div className="min-h-screen bg-white">
+      <Header />
+      
+      {/* Hero Section */}
+      <section className="py-20 bg-gradient-to-br from-gray-50 to-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <div className="inline-flex items-center px-3 py-1 rounded-full bg-gradient-to-r from-red-100 to-orange-100 text-red-700 text-sm font-medium mb-8">
+            <Tv className="w-4 h-4 mr-2" />
+            Channel Guide
+          </div>
+          <h1 className="text-4xl md:text-6xl font-bold text-gray-900 mb-6">
+            TV Channels
+          </h1>
+          <p className="text-xl text-gray-600 max-w-2xl mx-auto">
+            Explore our extensive collection of HD channels across all categories
+          </p>
+        </div>
+      </section>
+      
+      {/* Channel Filters */}
+      <section className="py-12 bg-gray-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-wrap justify-center gap-4 mb-12">
+            <button
+              onClick={() => setSelectedPackage('all')}
+              className={`px-6 py-3 rounded-lg font-medium transition-all duration-200 ${
+                selectedPackage === 'all'
+                  ? 'bg-gradient-to-r from-red-600 to-orange-500 text-white shadow-lg'
+                  : 'bg-white text-gray-700 border border-gray-300 hover:border-red-500 hover:text-red-600'
+              }`}
+            >
+              All Channels
+            </button>
+            {packages.map((pkg) => (
+              <button
+                key={pkg.id}
+                onClick={() => setSelectedPackage(pkg.id)}
+                className={`px-6 py-3 rounded-lg font-medium transition-all duration-200 ${
+                  selectedPackage === pkg.id
+                    ? 'bg-gradient-to-r from-red-600 to-orange-500 text-white shadow-lg'
+                    : 'bg-white text-gray-700 border border-gray-300 hover:border-red-500 hover:text-red-600'
+                }`}
+              >
+                {pkg.name}
+              </button>
+            ))}
+          </div>
+          
+          {/* Channels Grid */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+            {filteredChannels.map((channel) => (
+              <Card key={channel.id} className="group hover:shadow-lg transition-all duration-300 bg-white">
+                <CardHeader className="pb-4">
+                  <div className="relative mb-4">
+                    <img 
+                      src={channel.logo_url} 
+                      alt={channel.name}
+                      className="w-full h-32 object-cover rounded-lg group-hover:scale-105 transition-transform duration-300"
+                    />
+                    <div className="absolute inset-0 bg-black/20 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                      <Play className="w-8 h-8 text-white" />
+                    </div>
+                  </div>
+                  <CardTitle className="text-lg font-bold text-gray-900">{channel.name}</CardTitle>
+                  <CardDescription className="text-gray-600">
+                    <Badge variant="secondary" className="mt-2">
+                      {channel.category}
+                    </Badge>
+                  </CardDescription>
+                </CardHeader>
+              </Card>
+            ))}
+          </div>
+          
+          {filteredChannels.length === 0 && (
+            <div className="text-center py-12">
+              <p className="text-gray-500 text-lg">No channels found for the selected package.</p>
+            </div>
+          )}
+        </div>
+      </section>
+      
+      <Footer />
+    </div>
+  );
+};
+
+export default Channels;

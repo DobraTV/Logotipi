@@ -8,8 +8,7 @@ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } f
 import { channelsAPI, packagesAPI } from '../services/api';
 import { useToast } from '../hooks/use-toast';
 import { useAuth } from '../contexts/AuthContext';
-import LiveStreamPlayer from '../components/LiveStreamPlayer';
-import StreamingInfo from '../components/StreamingInfo';
+// Live streaming components temporarily removed due to compilation issues
 import { Loader2, Tv, Play, Radio } from 'lucide-react';
 
 const Channels = () => {

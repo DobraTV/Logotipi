@@ -41,7 +41,7 @@ function App() {
             <Route path="/packages" element={<Packages />} />
             <Route path="/channels" element={<Channels />} />
             <Route path="/products" element={<Products />} />
-            <Route path="/support" element={<Home />} />
+            <Route path="/support" element={<Support />} />
             <Route path="/contact" element={<Contact />} />
             <Route path="/payment-success" element={<PaymentSuccess />} />
             <Route path="/payment-canceled" element={<Home />} />

@@ -9,6 +9,7 @@ import { channelsAPI, packagesAPI } from '../services/api';
 import { useToast } from '../hooks/use-toast';
 import { useAuth } from '../contexts/AuthContext';
 import LiveStreamPlayer from '../components/LiveStreamPlayer';
+import StreamingInfo from '../components/StreamingInfo';
 import { Loader2, Tv, Play, Radio } from 'lucide-react';
 
 const Channels = () => {

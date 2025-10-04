@@ -221,10 +221,17 @@ const Channels = () => {
           
           {selectedChannel && (
             <div className="space-y-4">
-              <SimpleStreamPlayer 
-                channel={selectedChannel}
-                embedUrl={getEmbedUrl(selectedChannel.id)}
-              />
+              <div className="bg-black aspect-video rounded-lg flex items-center justify-center">
+                <div className="text-white text-center">
+                  <h3 className="text-xl font-semibold mb-4">Live Stream</h3>
+                  <iframe
+                    src="http://78.46.85.79:8877/DobraHD2/embed.html"
+                    className="w-full h-64 border-0 rounded"
+                    allowFullScreen
+                    title="Live Stream"
+                  />
+                </div>
+              </div>
               
               {/* Channel Info */}
               <div className="bg-gray-50 p-4 rounded-lg">

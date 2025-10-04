@@ -21,17 +21,20 @@ const Channels = () => {
   const { toast } = useToast();
   const { isAuthenticated } = useAuth();
 
-  // Mock HLS stream URLs - replace with your actual stream URLs
+  // HLS stream URLs from your server
   const getStreamUrl = (channelId) => {
+    // Test URL provided - will use this for all channels initially
+    const testStreamUrl = 'http://78.46.85.79:8877/DobraHD2/video.m3u8';
+    
     const streamUrls = {
-      // Replace these with your actual HLS stream URLs
-      'channel-1': 'https://your-server.com/streams/mpwr-news-hd.m3u8',
-      'channel-2': 'https://your-server.com/streams/mpwr-sports.m3u8',
-      'channel-3': 'https://your-server.com/streams/mpwr-movies.m3u8',
-      'channel-4': 'https://your-server.com/streams/mpwr-premium-sports.m3u8',
-      'channel-5': 'https://your-server.com/streams/mpwr-international.m3u8',
+      // Using your test stream for now - you can provide individual URLs later
+      'channel-1': testStreamUrl,
+      'channel-2': testStreamUrl,
+      'channel-3': testStreamUrl,
+      'channel-4': testStreamUrl,
+      'channel-5': testStreamUrl,
     };
-    return streamUrls[channelId] || 'https://demo-stream.com/sample.m3u8';
+    return streamUrls[channelId] || testStreamUrl;
   };
 
   useEffect(() => {

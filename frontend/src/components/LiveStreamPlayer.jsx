@@ -121,7 +121,7 @@ const LiveStreamPlayer = ({ channel, embedUrl, isDemo = true, streamUrl }) => {
         </div>
         
         {/* Demo Timer */}
-        {isDemo && (
+        {isDemo && isPlaying && (
           <div className=\"absolute top-4 right-4\">
             <Badge className=\"bg-black/70 text-white\">
               <Clock className=\"w-3 h-3 mr-1\" />

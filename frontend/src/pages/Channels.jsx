@@ -21,16 +21,21 @@ const Channels = () => {
   const { toast } = useToast();
   const { isAuthenticated } = useAuth();
 
-  // HLS stream URLs from your server
+  // Stream URLs from your server
   const getStreamUrl = (channelId) => {
-    // Test HLS stream URL provided by client
-    const testStreamUrl = 'http://78.46.85.79:8877/DobraHD2/video.m3u8';
+    // IMPORTANT: RTMP streams (rtmp://78.46.85.79:1977/static/DobraHD2) 
+    // cannot be played directly in web browsers due to Flash deprecation.
+    // You need to convert RTMP to HLS format on your server.
+    
+    // Available stream formats:
+    const hlsStreamUrl = 'http://78.46.85.79:8877/DobraHD2/video.m3u8';  // ✅ Works in browsers
+    const rtmpStreamUrl = 'rtmp://78.46.85.79:1977/static/DobraHD2';      // ❌ Not supported in browsers
     
     const streamUrls = {
-      // Using the test stream for all channels - you can add more channel-specific URLs later
-      [channelId]: testStreamUrl,  // Dynamic mapping based on actual channel ID
+      // Using HLS format - if you need RTMP, convert it to HLS on your server first
+      [channelId]: hlsStreamUrl,
     };
-    return streamUrls[channelId] || testStreamUrl;
+    return streamUrls[channelId] || hlsStreamUrl;
   };
 
   useEffect(() => {

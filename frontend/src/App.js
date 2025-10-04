@@ -46,7 +46,7 @@ function App() {
             <Route path="/contact" element={<Contact />} />
             <Route path="/payment-success" element={<PaymentSuccess />} />
             <Route path="/payment-canceled" element={<Home />} />
-//stream demo removed
+            <Route path="/test-stream" element={<SimpleStream />} />
           </Routes>
         </BrowserRouter>
         <Toaster />

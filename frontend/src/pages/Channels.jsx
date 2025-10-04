@@ -22,21 +22,16 @@ const Channels = () => {
   const { toast } = useToast();
   const { isAuthenticated } = useAuth();
 
-  // Stream URLs from your server
-  const getStreamUrl = (channelId) => {
-    // IMPORTANT: RTMP streams (rtmp://78.46.85.79:1977/static/DobraHD2) 
-    // cannot be played directly in web browsers due to Flash deprecation.
-    // You need to convert RTMP to HLS format on your server.
+  // Embed URLs from your server
+  const getEmbedUrl = (channelId) => {
+    // Using your embed player - this works perfectly in iframes
+    const embedUrl = 'http://78.46.85.79:8877/DobraHD2/embed.html';
     
-    // Available stream formats:
-    const hlsStreamUrl = 'http://78.46.85.79:8877/DobraHD2/video.m3u8';  // ✅ Works in browsers
-    const rtmpStreamUrl = 'rtmp://78.46.85.79:1977/static/DobraHD2';      // ❌ Not supported in browsers
-    
-    const streamUrls = {
-      // Using HLS format - if you need RTMP, convert it to HLS on your server first
-      [channelId]: hlsStreamUrl,
+    const embedUrls = {
+      // Using the same embed URL for all channels - you can add channel-specific URLs later
+      [channelId]: embedUrl,
     };
-    return streamUrls[channelId] || hlsStreamUrl;
+    return embedUrls[channelId] || embedUrl;
   };
 
   useEffect(() => {

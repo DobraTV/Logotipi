@@ -33,7 +33,7 @@ async def init_database():
             id="basic-package",
             name="Basic Package",
             description="Essential entertainment for the whole family",
-            price=15.00,
+            price=9.99,
             currency="EUR",
             period="month",
             channels_count=8,
@@ -42,7 +42,8 @@ async def init_database():
                 "Mobile app access",
                 "Basic channel lineup",
                 "SMS interaction",
-                "24/7 customer support"
+                "24/7 customer support",
+                "🎉 Special Launch Price - Save 33%!"
             ],
             is_popular=False
         ),
@@ -50,7 +51,7 @@ async def init_database():
             id="premium-package",
             name="Premium Package",
             description="Complete entertainment experience with premium content",
-            price=29.99,
+            price=19.99,
             currency="EUR",
             period="month",
             channels_count=12,
@@ -60,7 +61,8 @@ async def init_database():
                 "Sports & Movie channels",
                 "Multi-device streaming",
                 "Cloud DVR storage",
-                "International channels"
+                "International channels",
+                "🎉 Special Launch Price - Save 33%!"
             ],
             is_popular=True
         ),
@@ -68,7 +70,7 @@ async def init_database():
             id="ultimate-package",
             name="Ultimate Package",
             description="Everything you need for ultimate entertainment",
-            price=49.99,
+            price=34.99,
             currency="EUR",
             period="month",
             channels_count=62,
@@ -78,7 +80,8 @@ async def init_database():
                 "Pay-per-view events",
                 "Unlimited cloud storage",
                 "4K Ultra HD quality",
-                "Priority customer support"
+                "Priority customer support",
+                "🎉 Special Launch Price - Save 30%!"
             ],
             is_popular=False
         )

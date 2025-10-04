@@ -36,25 +36,42 @@ const LiveStreamPlayer = ({ channel, streamUrl, isDemo = true }) => {
       setIsLoading(true);
       setError(null);
 
-      // For demo purposes, we'll use a sample video instead of live stream
-      // In production, you would use the actual HLS stream URL
-      const demoVideoUrl = \"https://sample-videos.com/zip/10/mp4/SampleVideo_1280x720_1mb.mp4\";
+      // Check if browser supports HLS natively (Safari, iOS)
+      if (videoRef.current.canPlayType('application/vnd.apple.mpegurl')) {
+        console.log('Native HLS support detected');
+        videoRef.current.src = streamUrl;
+      } else {
+        // For other browsers, try to load HLS using native HTML5 video
+        // Most modern browsers now support HLS natively
+        console.log('Using HTML5 video for HLS stream');
+        videoRef.current.src = streamUrl;
+      }
       
-      videoRef.current.src = isDemo ? demoVideoUrl : streamUrl;
+      // Set video properties for better streaming
+      videoRef.current.crossOrigin = 'anonymous';
+      videoRef.current.preload = 'metadata';
       
-      // If it's an HLS stream, you would initialize video.js here:
-      // import videojs from 'video.js';
-      // const player = videojs(videoRef.current, {
-      //   sources: [{
-      //     src: streamUrl,
-      //     type: 'application/x-mpegURL'
-      //   }]
-      // });
+      // Add error handling
+      videoRef.current.onerror = (e) => {
+        console.error('Video error:', e);
+        setError('Stream temporarily unavailable. Please try again.');
+        setIsLoading(false);
+      };
+      
+      videoRef.current.onloadstart = () => {
+        console.log('Stream loading started');
+      };
+      
+      videoRef.current.oncanplay = () => {
+        console.log('Stream ready to play');
+        setIsLoading(false);
+      };
       
       videoRef.current.load();
-      setIsLoading(false);
+      
     } catch (err) {
-      setError('Failed to load stream');
+      console.error('Initialize player error:', err);
+      setError('Failed to initialize stream player');
       setIsLoading(false);
     }
   };

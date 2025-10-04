@@ -1,1 +1,235 @@
-import React, { useEffect, useRef, useState } from 'react';\nimport { Card, CardContent } from './ui/card';\nimport { Button } from './ui/button';\nimport { Badge } from './ui/badge';\nimport { Play, Pause, Volume2, VolumeX, Maximize, Clock } from 'lucide-react';\n\nconst LiveStreamPlayer = ({ channel, streamUrl, isDemo = true }) => {\n  const videoRef = useRef(null);\n  const [isPlaying, setIsPlaying] = useState(false);\n  const [isMuted, setIsMuted] = useState(false);\n  const [isLoading, setIsLoading] = useState(false);\n  const [error, setError] = useState(null);\n  const [timeWatched, setTimeWatched] = useState(0);\n  const [maxDemoTime] = useState(30 * 60); // 30 minutes in seconds\n\n  useEffect(() => {\n    let interval;\n    if (isPlaying && isDemo) {\n      interval = setInterval(() => {\n        setTimeWatched(prev => {\n          if (prev >= maxDemoTime) {\n            handleStop();\n            return prev;\n          }\n          return prev + 1;\n        });\n      }, 1000);\n    }\n    return () => clearInterval(interval);\n  }, [isPlaying, isDemo, maxDemoTime]);\n\n  const initializePlayer = async () => {\n    if (!videoRef.current || !streamUrl) return;\n\n    try {\n      setIsLoading(true);\n      setError(null);\n\n      // For demo purposes, we'll use a sample video instead of live stream\n      // In production, you would use the actual HLS stream URL\n      const demoVideoUrl = \"https://sample-videos.com/zip/10/mp4/SampleVideo_1280x720_1mb.mp4\";\n      \n      videoRef.current.src = isDemo ? demoVideoUrl : streamUrl;\n      \n      // If it's an HLS stream, you would initialize video.js here:\n      // import videojs from 'video.js';\n      // const player = videojs(videoRef.current, {\n      //   sources: [{\n      //     src: streamUrl,\n      //     type: 'application/x-mpegURL'\n      //   }]\n      // });\n      \n      videoRef.current.load();\n      setIsLoading(false);\n    } catch (err) {\n      setError('Failed to load stream');\n      setIsLoading(false);\n    }\n  };\n\n  const handlePlay = async () => {\n    if (!videoRef.current) return;\n    \n    if (timeWatched >= maxDemoTime && isDemo) {\n      setError('Demo time limit reached (30 minutes). Subscribe to continue watching!');\n      return;\n    }\n\n    try {\n      if (!videoRef.current.src) {\n        await initializePlayer();\n      }\n      \n      await videoRef.current.play();\n      setIsPlaying(true);\n      setError(null);\n    } catch (err) {\n      setError('Failed to start playback');\n    }\n  };\n\n  const handlePause = () => {\n    if (videoRef.current) {\n      videoRef.current.pause();\n      setIsPlaying(false);\n    }\n  };\n\n  const handleStop = () => {\n    if (videoRef.current) {\n      videoRef.current.pause();\n      videoRef.current.currentTime = 0;\n      setIsPlaying(false);\n    }\n  };\n\n  const toggleMute = () => {\n    if (videoRef.current) {\n      videoRef.current.muted = !videoRef.current.muted;\n      setIsMuted(videoRef.current.muted);\n    }\n  };\n\n  const formatTime = (seconds) => {\n    const mins = Math.floor(seconds / 60);\n    const secs = seconds % 60;\n    return `${mins}:${secs.toString().padStart(2, '0')}`;\n  };\n\n  const remainingTime = maxDemoTime - timeWatched;\n\n  return (\n    <Card className=\"overflow-hidden\">\n      <div className=\"relative bg-black aspect-video\">\n        <video\n          ref={videoRef}\n          className=\"w-full h-full object-cover\"\n          onEnded={() => setIsPlaying(false)}\n          onError={() => setError('Playback error occurred')}\n        />\n        \n        {/* Overlay Controls */}\n        <div className=\"absolute inset-0 bg-black/30 opacity-0 hover:opacity-100 transition-opacity duration-300 flex items-center justify-center\">\n          <div className=\"flex items-center space-x-4\">\n            {!isPlaying ? (\n              <Button\n                onClick={handlePlay}\n                size=\"lg\"\n                className=\"bg-white/20 hover:bg-white/30 text-white border-white/50\"\n                disabled={isLoading || (isDemo && timeWatched >= maxDemoTime)}\n              >\n                {isLoading ? (\n                  <div className=\"animate-spin rounded-full h-6 w-6 border-b-2 border-white\" />\n                ) : (\n                  <Play className=\"w-6 h-6\" />\n                )}\n              </Button>\n            ) : (\n              <Button\n                onClick={handlePause}\n                size=\"lg\"\n                className=\"bg-white/20 hover:bg-white/30 text-white border-white/50\"\n              >\n                <Pause className=\"w-6 h-6\" />\n              </Button>\n            )}\n            \n            <Button\n              onClick={toggleMute}\n              size=\"lg\"\n              className=\"bg-white/20 hover:bg-white/30 text-white border-white/50\"\n            >\n              {isMuted ? <VolumeX className=\"w-6 h-6\" /> : <Volume2 className=\"w-6 h-6\" />}\n            </Button>\n            \n            <Button\n              onClick={() => videoRef.current?.requestFullscreen()}\n              size=\"lg\"\n              className=\"bg-white/20 hover:bg-white/30 text-white border-white/50\"\n            >\n              <Maximize className=\"w-6 h-6\" />\n            </Button>\n          </div>\n        </div>\n        \n        {/* Live Badge */}\n        <div className=\"absolute top-4 left-4\">\n          <Badge className=\"bg-red-600 text-white animate-pulse\">\n            🔴 LIVE\n          </Badge>\n        </div>\n        \n        {/* Demo Timer */}\n        {isDemo && (\n          <div className=\"absolute top-4 right-4\">\n            <Badge className=\"bg-black/70 text-white\">\n              <Clock className=\"w-3 h-3 mr-1\" />\n              Demo: {formatTime(remainingTime)} left\n            </Badge>\n          </div>\n        )}\n        \n        {/* Error Message */}\n        {error && (\n          <div className=\"absolute inset-0 bg-black/80 flex items-center justify-center\">\n            <div className=\"text-white text-center p-4\">\n              <p className=\"text-lg font-semibold mb-2\">⚠️ {error}</p>\n              {error.includes('Subscribe') && (\n                <Button className=\"bg-gradient-to-r from-red-600 to-orange-500 hover:from-red-700 hover:to-orange-600 text-white\">\n                  Subscribe Now\n                </Button>\n              )}\n            </div>\n          </div>\n        )}\n      </div>\n      \n      <CardContent className=\"p-4\">\n        <div className=\"flex items-center justify-between\">\n          <div>\n            <h3 className=\"font-semibold text-gray-900\">{channel.name}</h3>\n            <p className=\"text-sm text-gray-600\">{channel.category} • HD Quality</p>\n          </div>\n          \n          {isDemo && (\n            <div className=\"text-right\">\n              <p className=\"text-xs text-gray-500\">Demo Stream</p>\n              <p className=\"text-xs text-red-600 font-medium\">\n                Subscribe for full access\n              </p>\n            </div>\n          )}\n        </div>\n        \n        {isDemo && timeWatched > 0 && (\n          <div className=\"mt-3\">\n            <div className=\"w-full bg-gray-200 rounded-full h-2\">\n              <div \n                className=\"bg-gradient-to-r from-red-600 to-orange-500 h-2 rounded-full transition-all duration-300\"\n                style={{ width: `${(timeWatched / maxDemoTime) * 100}%` }}\n              />\n            </div>\n            <div className=\"flex justify-between text-xs text-gray-500 mt-1\">\n              <span>Watched: {formatTime(timeWatched)}</span>\n              <span>Demo limit: {formatTime(maxDemoTime)}</span>\n            </div>\n          </div>\n        )}\n      </CardContent>\n    </Card>\n  );\n};\n\nexport default LiveStreamPlayer;"
+import React, { useEffect, useRef, useState } from 'react';
+import { Card, CardContent } from './ui/card';
+import { Button } from './ui/button';
+import { Badge } from './ui/badge';
+import { Play, Pause, Volume2, VolumeX, Maximize, Clock } from 'lucide-react';
+
+const LiveStreamPlayer = ({ channel, streamUrl, isDemo = true }) => {
+  const videoRef = useRef(null);
+  const [isPlaying, setIsPlaying] = useState(false);
+  const [isMuted, setIsMuted] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState(null);
+  const [timeWatched, setTimeWatched] = useState(0);
+  const [maxDemoTime] = useState(30 * 60); // 30 minutes in seconds
+
+  useEffect(() => {
+    let interval;
+    if (isPlaying && isDemo) {
+      interval = setInterval(() => {
+        setTimeWatched(prev => {
+          if (prev >= maxDemoTime) {
+            handleStop();
+            return prev;
+          }
+          return prev + 1;
+        });
+      }, 1000);
+    }
+    return () => clearInterval(interval);
+  }, [isPlaying, isDemo, maxDemoTime]);
+
+  const initializePlayer = async () => {
+    if (!videoRef.current || !streamUrl) return;
+
+    try {
+      setIsLoading(true);
+      setError(null);
+
+      // For demo purposes, we'll use a sample video instead of live stream
+      // In production, you would use the actual HLS stream URL
+      const demoVideoUrl = \"https://sample-videos.com/zip/10/mp4/SampleVideo_1280x720_1mb.mp4\";
+      
+      videoRef.current.src = isDemo ? demoVideoUrl : streamUrl;
+      
+      // If it's an HLS stream, you would initialize video.js here:
+      // import videojs from 'video.js';
+      // const player = videojs(videoRef.current, {
+      //   sources: [{
+      //     src: streamUrl,
+      //     type: 'application/x-mpegURL'
+      //   }]
+      // });
+      
+      videoRef.current.load();
+      setIsLoading(false);
+    } catch (err) {
+      setError('Failed to load stream');
+      setIsLoading(false);
+    }
+  };
+
+  const handlePlay = async () => {
+    if (!videoRef.current) return;
+    
+    if (timeWatched >= maxDemoTime && isDemo) {
+      setError('Demo time limit reached (30 minutes). Subscribe to continue watching!');
+      return;
+    }
+
+    try {
+      if (!videoRef.current.src) {
+        await initializePlayer();
+      }
+      
+      await videoRef.current.play();
+      setIsPlaying(true);
+      setError(null);
+    } catch (err) {
+      setError('Failed to start playback');
+    }
+  };
+
+  const handlePause = () => {
+    if (videoRef.current) {
+      videoRef.current.pause();
+      setIsPlaying(false);
+    }
+  };
+
+  const handleStop = () => {
+    if (videoRef.current) {
+      videoRef.current.pause();
+      videoRef.current.currentTime = 0;
+      setIsPlaying(false);
+    }
+  };
+
+  const toggleMute = () => {
+    if (videoRef.current) {
+      videoRef.current.muted = !videoRef.current.muted;
+      setIsMuted(videoRef.current.muted);
+    }
+  };
+
+  const formatTime = (seconds) => {
+    const mins = Math.floor(seconds / 60);
+    const secs = seconds % 60;
+    return `${mins}:${secs.toString().padStart(2, '0')}`;
+  };
+
+  const remainingTime = maxDemoTime - timeWatched;
+
+  return (
+    <Card className=\"overflow-hidden\">
+      <div className=\"relative bg-black aspect-video\">
+        <video
+          ref={videoRef}
+          className=\"w-full h-full object-cover\"
+          onEnded={() => setIsPlaying(false)}
+          onError={() => setError('Playback error occurred')}
+        />
+        
+        {/* Overlay Controls */}
+        <div className=\"absolute inset-0 bg-black/30 opacity-0 hover:opacity-100 transition-opacity duration-300 flex items-center justify-center\">
+          <div className=\"flex items-center space-x-4\">
+            {!isPlaying ? (
+              <Button
+                onClick={handlePlay}
+                size=\"lg\"
+                className=\"bg-white/20 hover:bg-white/30 text-white border-white/50\"
+                disabled={isLoading || (isDemo && timeWatched >= maxDemoTime)}
+              >
+                {isLoading ? (
+                  <div className=\"animate-spin rounded-full h-6 w-6 border-b-2 border-white\" />
+                ) : (
+                  <Play className=\"w-6 h-6\" />
+                )}
+              </Button>
+            ) : (
+              <Button
+                onClick={handlePause}
+                size=\"lg\"
+                className=\"bg-white/20 hover:bg-white/30 text-white border-white/50\"
+              >
+                <Pause className=\"w-6 h-6\" />
+              </Button>
+            )}
+            
+            <Button
+              onClick={toggleMute}
+              size=\"lg\"
+              className=\"bg-white/20 hover:bg-white/30 text-white border-white/50\"
+            >
+              {isMuted ? <VolumeX className=\"w-6 h-6\" /> : <Volume2 className=\"w-6 h-6\" />}
+            </Button>
+            
+            <Button
+              onClick={() => videoRef.current?.requestFullscreen()}
+              size=\"lg\"
+              className=\"bg-white/20 hover:bg-white/30 text-white border-white/50\"
+            >
+              <Maximize className=\"w-6 h-6\" />
+            </Button>
+          </div>
+        </div>
+        
+        {/* Live Badge */}
+        <div className=\"absolute top-4 left-4\">
+          <Badge className=\"bg-red-600 text-white animate-pulse\">
+            🔴 LIVE
+          </Badge>
+        </div>
+        
+        {/* Demo Timer */}
+        {isDemo && (
+          <div className=\"absolute top-4 right-4\">
+            <Badge className=\"bg-black/70 text-white\">
+              <Clock className=\"w-3 h-3 mr-1\" />
+              Demo: {formatTime(remainingTime)} left
+            </Badge>
+          </div>
+        )}
+        
+        {/* Error Message */}
+        {error && (
+          <div className=\"absolute inset-0 bg-black/80 flex items-center justify-center\">
+            <div className=\"text-white text-center p-4\">
+              <p className=\"text-lg font-semibold mb-2\">⚠️ {error}</p>
+              {error.includes('Subscribe') && (
+                <Button className=\"bg-gradient-to-r from-red-600 to-orange-500 hover:from-red-700 hover:to-orange-600 text-white\">
+                  Subscribe Now
+                </Button>
+              )}
+            </div>
+          </div>
+        )}
+      </div>
+      
+      <CardContent className=\"p-4\">
+        <div className=\"flex items-center justify-between\">
+          <div>
+            <h3 className=\"font-semibold text-gray-900\">{channel.name}</h3>
+            <p className=\"text-sm text-gray-600\">{channel.category} • HD Quality</p>
+          </div>
+          
+          {isDemo && (
+            <div className=\"text-right\">
+              <p className=\"text-xs text-gray-500\">Demo Stream</p>
+              <p className=\"text-xs text-red-600 font-medium\">
+                Subscribe for full access
+              </p>
+            </div>
+          )}
+        </div>
+        
+        {isDemo && timeWatched > 0 && (
+          <div className=\"mt-3\">
+            <div className=\"w-full bg-gray-200 rounded-full h-2\">
+              <div 
+                className=\"bg-gradient-to-r from-red-600 to-orange-500 h-2 rounded-full transition-all duration-300\"
+                style={{ width: `${(timeWatched / maxDemoTime) * 100}%` }}
+              />
+            </div>
+            <div className=\"flex justify-between text-xs text-gray-500 mt-1\">
+              <span>Watched: {formatTime(timeWatched)}</span>
+              <span>Demo limit: {formatTime(maxDemoTime)}</span>
+            </div>
+          </div>
+        )}
+      </CardContent>
+    </Card>
+  );
+};
+
+export default LiveStreamPlayer;"

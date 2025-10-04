@@ -28,7 +28,7 @@ const Channels = () => {
     
     const streamUrls = {
       // Using the test stream for all channels - you can add more channel-specific URLs later
-      [channel?.id]: testStreamUrl,  // Dynamic mapping based on actual channel ID
+      [channelId]: testStreamUrl,  // Dynamic mapping based on actual channel ID
     };
     return streamUrls[channelId] || testStreamUrl;
   };

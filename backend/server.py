@@ -63,6 +63,7 @@ api_router.include_router(testimonials_router)
 api_router.include_router(payments_router)
 api_router.include_router(subscriptions_router)
 api_router.include_router(orders_router)
+api_router.include_router(payment_methods_router)
 
 # Include the router in the main app
 app.include_router(api_router)

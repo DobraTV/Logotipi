@@ -202,6 +202,98 @@ const Channels = () => {
         </div>
       </section>
       
+      {/* Live Stream Modal */}
+      <Dialog open={showStreamModal} onOpenChange={closeStreamModal}>
+        <DialogContent className="sm:max-w-4xl max-h-[90vh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle className="flex items-center space-x-2">
+              <Radio className="w-5 h-5 text-red-600" />
+              <span>Live Stream - {selectedChannel?.name}</span>
+            </DialogTitle>
+            <DialogDescription>
+              {isAuthenticated 
+                ? "Enjoy full HD streaming of your selected channel" 
+                : "30-minute demo preview available. Subscribe for unlimited access."
+              }
+            </DialogDescription>
+          </DialogHeader>
+          
+          {selectedChannel && (
+            <div className="space-y-4">
+              <LiveStreamPlayer 
+                channel={selectedChannel}
+                streamUrl={getStreamUrl(selectedChannel.id)}
+                isDemo={!isAuthenticated}
+              />
+              
+              {/* Channel Info */}
+              <div className="bg-gray-50 p-4 rounded-lg">
+                <div className="flex items-start justify-between">
+                  <div>
+                    <h3 className="font-semibold text-gray-900 mb-2">{selectedChannel.name}</h3>
+                    <p className="text-sm text-gray-600 mb-3">
+                      Category: {selectedChannel.category} • HD Quality Stream
+                    </p>
+                    
+                    {isAuthenticated ? (
+                      <div className="flex items-center space-x-4 text-sm">
+                        <span className="flex items-center text-green-600">
+                          <div className="w-2 h-2 bg-green-500 rounded-full mr-2 animate-pulse" />
+                          Unlimited Access
+                        </span>
+                        <span className="text-gray-500">Full HD • No Time Limit</span>
+                      </div>
+                    ) : (
+                      <div className="space-y-3">
+                        <div className="flex items-center space-x-4 text-sm">
+                          <span className="flex items-center text-orange-600">
+                            <div className="w-2 h-2 bg-orange-500 rounded-full mr-2" />
+                            Demo Mode
+                          </span>
+                          <span className="text-gray-500">30-minute preview</span>
+                        </div>
+                        
+                        <div className="bg-white p-3 rounded border border-orange-200">
+                          <p className="text-sm text-gray-700 mb-2">
+                            🚀 <strong>Want unlimited access?</strong> Subscribe to any package for:
+                          </p>
+                          <ul className="text-xs text-gray-600 space-y-1 ml-4">
+                            <li>• Unlimited streaming time</li>
+                            <li>• All {selectedChannel.package_ids?.length || 1}+ channels</li>
+                            <li>• HD/4K quality options</li>
+                            <li>• Multi-device support</li>
+                          </ul>
+                          <Button 
+                            size="sm" 
+                            className="mt-3 bg-gradient-to-r from-red-600 to-orange-500 hover:from-red-700 hover:to-orange-600 text-white"
+                            onClick={() => window.location.href = '/packages'}
+                          >
+                            View Packages from €4.99/month
+                          </Button>
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                  
+                  <Badge className="bg-red-600 text-white">
+                    <Radio className="w-3 h-3 mr-1" />
+                    LIVE
+                  </Badge>
+                </div>
+              </div>
+              
+              {/* Technical Info */}
+              <div className="text-xs text-gray-500 space-y-1">
+                <p><strong>Stream Format:</strong> HLS (HTTP Live Streaming)</p>
+                <p><strong>Quality:</strong> Adaptive bitrate (240p to 1080p HD)</p>
+                <p><strong>Compatibility:</strong> All modern browsers and devices</p>
+                <p><strong>Network:</strong> Minimum 10 Mbps recommended for HD</p>
+              </div>
+            </div>
+          )}
+        </DialogContent>
+      </Dialog>
+      
       <Footer />
     </div>
   );

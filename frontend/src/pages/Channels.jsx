@@ -8,7 +8,7 @@ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } f
 import { channelsAPI, packagesAPI } from '../services/api';
 import { useToast } from '../hooks/use-toast';
 import { useAuth } from '../contexts/AuthContext';
-import SimpleStreamPlayer from '../components/SimpleStreamPlayer';
+//SimpleStreamPlayer removed
 import { Loader2, Tv, Play, Radio } from 'lucide-react';
 
 const Channels = () => {

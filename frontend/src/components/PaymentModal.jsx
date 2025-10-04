@@ -1,12 +1,16 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from './ui/dialog';
 import { Button } from './ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from './ui/card';
 import { Badge } from './ui/badge';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from './ui/tabs';
 import { useAuth } from '../contexts/AuthContext';
 import { paymentsAPI } from '../services/api';
 import { useToast } from '../hooks/use-toast';
-import { Loader2, CreditCard, Check } from 'lucide-react';
+import { PaymentProviderFactory, PAYMENT_PROVIDERS } from '../services/paymentProviders';
+import PaymentMethodSelector from './PaymentMethodSelector';
+import CardPaymentForm from './CardPaymentForm';
+import { Loader2, CreditCard, Check, ArrowLeft } from 'lucide-react';
 
 const PaymentModal = ({ isOpen, onClose, selectedPackage, selectedProduct }) => {
   const [isProcessing, setIsProcessing] = useState(false);

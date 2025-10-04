@@ -33,7 +33,7 @@ async def init_database():
             id="basic-package",
             name="Basic Package",
             description="Essential entertainment for the whole family",
-            price=9.99,
+            price=4.99,
             currency="EUR",
             period="month",
             channels_count=8,
@@ -43,7 +43,7 @@ async def init_database():
                 "Basic channel lineup",
                 "SMS interaction",
                 "24/7 customer support",
-                "🎉 Special Launch Price - Save 33%!"
+                "🎉 Best Value Starter Plan!"
             ],
             is_popular=False
         ),
@@ -51,7 +51,7 @@ async def init_database():
             id="premium-package",
             name="Premium Package",
             description="Complete entertainment experience with premium content",
-            price=19.99,
+            price=9.99,
             currency="EUR",
             period="month",
             channels_count=12,
@@ -62,7 +62,7 @@ async def init_database():
                 "Multi-device streaming",
                 "Cloud DVR storage",
                 "International channels",
-                "🎉 Special Launch Price - Save 33%!"
+                "🎉 Most Popular Choice!"
             ],
             is_popular=True
         ),
@@ -70,7 +70,7 @@ async def init_database():
             id="ultimate-package",
             name="Ultimate Package",
             description="Everything you need for ultimate entertainment",
-            price=34.99,
+            price=19.99,
             currency="EUR",
             period="month",
             channels_count=62,
@@ -81,7 +81,7 @@ async def init_database():
                 "Unlimited cloud storage",
                 "4K Ultra HD quality",
                 "Priority customer support",
-                "🎉 Special Launch Price - Save 30%!"
+                "🎉 Premium Experience!"
             ],
             is_popular=False
         )

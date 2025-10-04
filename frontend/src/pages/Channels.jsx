@@ -16,7 +16,23 @@ const Channels = () => {
   const [packages, setPackages] = useState([]);
   const [selectedPackage, setSelectedPackage] = useState('all');
   const [loading, setLoading] = useState(true);
+  const [selectedChannel, setSelectedChannel] = useState(null);
+  const [showStreamModal, setShowStreamModal] = useState(false);
   const { toast } = useToast();
+  const { isAuthenticated } = useAuth();
+
+  // Mock HLS stream URLs - replace with your actual stream URLs
+  const getStreamUrl = (channelId) => {
+    const streamUrls = {
+      // Replace these with your actual HLS stream URLs
+      'channel-1': 'https://your-server.com/streams/mpwr-news-hd.m3u8',
+      'channel-2': 'https://your-server.com/streams/mpwr-sports.m3u8',
+      'channel-3': 'https://your-server.com/streams/mpwr-movies.m3u8',
+      'channel-4': 'https://your-server.com/streams/mpwr-premium-sports.m3u8',
+      'channel-5': 'https://your-server.com/streams/mpwr-international.m3u8',
+    };
+    return streamUrls[channelId] || 'https://demo-stream.com/sample.m3u8';
+  };
 
   useEffect(() => {
     fetchData();

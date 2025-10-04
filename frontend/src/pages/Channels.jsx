@@ -204,6 +204,9 @@ const Channels = () => {
               <p className="text-gray-500 text-lg">No channels found for the selected package.</p>
             </div>
           )}
+          
+          {/* Technical Streaming Information */}
+          <StreamingInfo />
         </div>
       </section>
       

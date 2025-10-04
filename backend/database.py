@@ -134,7 +134,7 @@ async def init_database():
         Product(
             name="Android TV Box",
             description="Stream mPWR Media TV on your television",
-            price=190.00,
+            price=29.99,
             currency="EUR",
             image_url="https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?w=400&h=300&fit=crop",
             features=[
@@ -148,15 +148,29 @@ async def init_database():
         Product(
             name="MAG TV Box",
             description="Professional IPTV set-top box for premium experience",
-            price=212.00,
+            price=79.99,
             currency="EUR",
             image_url="https://images.unsplash.com/photo-1612198188060-c7c2a3b66eae?w=400&h=300&fit=crop",
             features=[
                 "Linux-based system",
-                "Full HD 1080p",
+                "Full HD 1080p & 4K support",
                 "HDMI output",
                 "Ethernet connection",
                 "Remote control included"
+            ]
+        ),
+        Product(
+            name="Android Phone Device",
+            description="Mobile streaming device with mPWR Media TV app pre-installed",
+            price=99.99,
+            currency="EUR",
+            image_url="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400&h=300&fit=crop",
+            features=[
+                "Pre-installed mPWR Media TV app",
+                "Android 12 operating system",
+                "HD display screen",
+                "WiFi and mobile data support",
+                "Portable streaming anywhere"
             ]
         )
     ]

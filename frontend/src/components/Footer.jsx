@@ -65,15 +65,24 @@ const Footer = () => {
             <div className="space-y-4">
               <div className="flex items-center space-x-3">
                 <Phone className="w-5 h-5 text-red-500" />
-                <span className="text-gray-400">+1 (555) 123-4567</span>
+                <a href="tel:+34604139083" className="text-gray-400 hover:text-white transition-colors duration-200">
+                  +34 604 139 083
+                </a>
               </div>
               <div className="flex items-center space-x-3">
                 <Mail className="w-5 h-5 text-red-500" />
-                <span className="text-gray-400">support@mpwrmedia.tv</span>
+                <a href="mailto:support@mpwrmedia.tv" className="text-gray-400 hover:text-white transition-colors duration-200">
+                  support@mpwrmedia.tv
+                </a>
               </div>
               <div className="flex items-start space-x-3">
                 <MapPin className="w-5 h-5 text-red-500 mt-1" />
-                <span className="text-gray-400">123 Media Street<br />Entertainment City, EC 12345</span>
+                <span className="text-gray-400">
+                  Avenida de Tirajana 37<br />
+                  CC Mercurio<br />
+                  35100, Maspalomas<br />
+                  Las Palmas, Spain
+                </span>
               </div>
             </div>
           </div>

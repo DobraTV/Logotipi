@@ -96,18 +96,18 @@ const PackageCards = () => {
                     <span className="text-gray-500 ml-1">/{pkg.period}</span>
                   </div>
                   {pkg.id === 'basic-package' && (
-                    <div className="text-sm text-gray-500 mt-1 line-through">
-                      Was €15.00/month
+                    <div className="text-sm text-green-600 mt-1 font-medium">
+                      🎉 Best Value!
                     </div>
                   )}
                   {pkg.id === 'premium-package' && (
-                    <div className="text-sm text-gray-500 mt-1 line-through">
-                      Was €29.99/month
+                    <div className="text-sm text-orange-600 mt-1 font-medium">
+                      🎉 Most Popular!
                     </div>
                   )}
                   {pkg.id === 'ultimate-package' && (
-                    <div className="text-sm text-gray-500 mt-1 line-through">
-                      Was €49.99/month
+                    <div className="text-sm text-purple-600 mt-1 font-medium">
+                      🎉 Premium Experience!
                     </div>
                   )}
                   <div className="text-sm text-gray-500 mt-1">

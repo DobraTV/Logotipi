@@ -19,6 +19,7 @@ from routes.testimonials import router as testimonials_router
 from routes.payments import router as payments_router
 from routes.subscriptions import router as subscriptions_router
 from routes.orders import router as orders_router
+from routes.payment_methods import router as payment_methods_router
 from database import init_database, close_database
 
 ROOT_DIR = Path(__file__).parent

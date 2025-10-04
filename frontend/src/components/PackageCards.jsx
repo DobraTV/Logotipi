@@ -95,6 +95,21 @@ const PackageCards = () => {
                     </span>
                     <span className="text-gray-500 ml-1">/{pkg.period}</span>
                   </div>
+                  {pkg.id === 'basic-package' && (
+                    <div className="text-sm text-gray-500 mt-1 line-through">
+                      Was €15.00/month
+                    </div>
+                  )}
+                  {pkg.id === 'premium-package' && (
+                    <div className="text-sm text-gray-500 mt-1 line-through">
+                      Was €29.99/month
+                    </div>
+                  )}
+                  {pkg.id === 'ultimate-package' && (
+                    <div className="text-sm text-gray-500 mt-1 line-through">
+                      Was €49.99/month
+                    </div>
+                  )}
                   <div className="text-sm text-gray-500 mt-1">
                     {pkg.channels} HD channels included
                   </div>

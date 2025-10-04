@@ -14,8 +14,26 @@ import { Loader2, CreditCard, Check, ArrowLeft } from 'lucide-react';
 
 const PaymentModal = ({ isOpen, onClose, selectedPackage, selectedProduct }) => {
   const [isProcessing, setIsProcessing] = useState(false);
+  const [selectedPaymentMethod, setSelectedPaymentMethod] = useState(PAYMENT_PROVIDERS.STRIPE);
+  const [currentStep, setCurrentStep] = useState('method-selection'); // 'method-selection', 'payment-form'
+  const [availablePaymentMethods, setAvailablePaymentMethods] = useState({});
   const { isAuthenticated } = useAuth();
   const { toast } = useToast();
+
+  useEffect(() => {
+    if (isOpen) {
+      fetchAvailablePaymentMethods();
+    }
+  }, [isOpen]);
+
+  const fetchAvailablePaymentMethods = async () => {
+    try {
+      const response = await paymentsAPI.getAvailablePaymentMethods('EUR');
+      setAvailablePaymentMethods(response.data.available_methods);
+    } catch (error) {
+      console.error('Error fetching payment methods:', error);
+    }
+  };
 
   const handlePayment = async () => {
     if (!isAuthenticated) {

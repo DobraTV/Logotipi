@@ -3,9 +3,13 @@ import Header from '../components/Header';
 import Footer from '../components/Footer';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../components/ui/card';
 import { Badge } from '../components/ui/badge';
+import { Button } from '../components/ui/button';
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '../components/ui/dialog';
 import { channelsAPI, packagesAPI } from '../services/api';
 import { useToast } from '../hooks/use-toast';
-import { Loader2, Tv, Play } from 'lucide-react';
+import { useAuth } from '../contexts/AuthContext';
+import LiveStreamPlayer from '../components/LiveStreamPlayer';
+import { Loader2, Tv, Play, Radio } from 'lucide-react';
 
 const Channels = () => {
   const [channels, setChannels] = useState([]);

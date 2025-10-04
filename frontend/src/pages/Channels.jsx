@@ -23,16 +23,12 @@ const Channels = () => {
 
   // HLS stream URLs from your server
   const getStreamUrl = (channelId) => {
-    // Test URL provided - will use this for all channels initially
+    // Test HLS stream URL provided by client
     const testStreamUrl = 'http://78.46.85.79:8877/DobraHD2/video.m3u8';
     
     const streamUrls = {
-      // Using your test stream for now - you can provide individual URLs later
-      'channel-1': testStreamUrl,
-      'channel-2': testStreamUrl,
-      'channel-3': testStreamUrl,
-      'channel-4': testStreamUrl,
-      'channel-5': testStreamUrl,
+      // Using the test stream for all channels - you can add more channel-specific URLs later
+      [channel?.id]: testStreamUrl,  // Dynamic mapping based on actual channel ID
     };
     return streamUrls[channelId] || testStreamUrl;
   };

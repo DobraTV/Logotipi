@@ -62,6 +62,16 @@ const Channels = () => {
     ? channels 
     : channels.filter(channel => channel.package_ids.includes(selectedPackage));
 
+  const handleWatchLive = (channel) => {
+    setSelectedChannel(channel);
+    setShowStreamModal(true);
+  };
+
+  const closeStreamModal = () => {
+    setShowStreamModal(false);
+    setSelectedChannel(null);
+  };
+
   if (loading) {
     return (
       <div className="min-h-screen bg-white">

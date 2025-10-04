@@ -144,15 +144,50 @@ const Channels = () => {
                       alt={channel.name}
                       className="w-full h-32 object-cover rounded-lg group-hover:scale-105 transition-transform duration-300"
                     />
-                    <div className="absolute inset-0 bg-black/20 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-                      <Play className="w-8 h-8 text-white" />
+                    <div className="absolute inset-0 bg-black/40 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                      <Button
+                        onClick={() => handleWatchLive(channel)}
+                        size="lg"
+                        className="bg-white/20 hover:bg-white/30 text-white border-white/50 backdrop-blur-sm"
+                      >
+                        <Play className="w-6 h-6 mr-2" />
+                        Watch Live
+                      </Button>
+                    </div>
+                    
+                    {/* Live indicator */}
+                    <div className="absolute top-2 left-2">
+                      <Badge className="bg-red-600 text-white animate-pulse text-xs">
+                        <Radio className="w-3 h-3 mr-1" />
+                        LIVE
+                      </Badge>
+                    </div>
+                    
+                    {/* Demo badge */}
+                    <div className="absolute top-2 right-2">
+                      <Badge className="bg-orange-600 text-white text-xs">
+                        30min Demo
+                      </Badge>
                     </div>
                   </div>
+                  
                   <CardTitle className="text-lg font-bold text-gray-900">{channel.name}</CardTitle>
-                  <CardDescription className="text-gray-600">
+                  <CardDescription className="space-y-3">
                     <Badge variant="secondary" className="mt-2">
                       {channel.category}
                     </Badge>
+                    
+                    <div className="flex items-center justify-between pt-2">
+                      <span className="text-xs text-gray-500">HD Quality</span>
+                      <Button
+                        onClick={() => handleWatchLive(channel)}
+                        size="sm"
+                        className="bg-gradient-to-r from-red-600 to-orange-500 hover:from-red-700 hover:to-orange-600 text-white"
+                      >
+                        <Play className="w-3 h-3 mr-1" />
+                        Watch
+                      </Button>
+                    </div>
                   </CardDescription>
                 </CardHeader>
               </Card>

@@ -67,12 +67,50 @@ const LiveStreamPlayer = ({ channel, embedUrl, isDemo = true, streamUrl }) => {
   return (
     <Card className=\"overflow-hidden\">
       <div className=\"relative bg-black aspect-video\">
-        <video
-          ref={videoRef}
-          className=\"w-full h-full object-cover\"
-          onEnded={() => setIsPlaying(false)}
-          onError={() => setError('Playback error occurred')}
-        />
+        {showPlayer && !error ? (
+          <iframe
+            ref={iframeRef}
+            src={embedUrl}
+            className=\"w-full h-full border-0\"
+            allowFullScreen
+            allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture\"
+            title={`${channel.name} Live Stream`}
+          />
+        ) : (
+          <div className=\"w-full h-full flex items-center justify-center bg-gradient-to-br from-gray-900 to-black\">
+            {!error ? (
+              <Button
+                onClick={handlePlay}
+                size=\"lg\"
+                className=\"bg-gradient-to-r from-red-600 to-orange-500 hover:from-red-700 hover:to-orange-600 text-white px-8 py-4 text-lg font-semibold\"
+                disabled={isDemo && timeWatched >= maxDemoTime}
+              >
+                <Play className=\"w-8 h-8 mr-3\" />
+                {isDemo ? 'Start 30min Demo' : 'Watch Live'}
+              </Button>
+            ) : (
+              <div className=\"text-white text-center p-4\">
+                <p className=\"text-lg font-semibold mb-4\">⚠️ {error}</p>
+                {error.includes('Subscribe') ? (
+                  <Button 
+                    className=\"bg-gradient-to-r from-red-600 to-orange-500 hover:from-red-700 hover:to-orange-600 text-white\"
+                    onClick={() => window.location.href = '/packages'}
+                  >
+                    Subscribe Now
+                  </Button>
+                ) : (
+                  <Button 
+                    onClick={() => {setError(null); setShowPlayer(false);}}
+                    variant=\"outline\"
+                    className=\"text-white border-white hover:bg-white hover:text-black\"
+                  >
+                    Try Again
+                  </Button>
+                )}
+              </div>
+            )}
+          </div>
+        )}
         
         {/* Overlay Controls */}
         <div className=\"absolute inset-0 bg-black/30 opacity-0 hover:opacity-100 transition-opacity duration-300 flex items-center justify-center\">

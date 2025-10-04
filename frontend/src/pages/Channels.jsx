@@ -199,8 +199,7 @@ const Channels = () => {
             </div>
           )}
           
-          {/* Technical Streaming Information */}
-          <StreamingInfo />
+          {/* Streaming information will be added after fixing compilation issues */}
         </div>
       </section>
       

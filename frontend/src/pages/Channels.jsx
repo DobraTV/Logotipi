@@ -225,7 +225,7 @@ const Channels = () => {
             <div className="space-y-4">
               <LiveStreamPlayer 
                 channel={selectedChannel}
-                streamUrl={getStreamUrl(selectedChannel.id)}
+                embedUrl={getEmbedUrl(selectedChannel.id)}
                 isDemo={!isAuthenticated}
               />
               

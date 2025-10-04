@@ -49,25 +49,25 @@ export const authAPI = {
 
 // Packages API
 export const packagesAPI = {
-  getAll: () => apiClient.get('/packages'),
-  getById: (id) => apiClient.get(`/packages/${id}`),
+  getAll: () => apiClient.get('/packages/'),
+  getById: (id) => apiClient.get(`/packages/${id}/`),
 };
 
 // Products API
 export const productsAPI = {
-  getAll: () => apiClient.get('/products'),
-  getById: (id) => apiClient.get(`/products/${id}`),
+  getAll: () => apiClient.get('/products/'),
+  getById: (id) => apiClient.get(`/products/${id}/`),
 };
 
 // Channels API
 export const channelsAPI = {
-  getAll: (packageId) => apiClient.get('/channels', { params: { package_id: packageId } }),
-  getById: (id) => apiClient.get(`/channels/${id}`),
+  getAll: (packageId) => apiClient.get('/channels/', { params: { package_id: packageId } }),
+  getById: (id) => apiClient.get(`/channels/${id}/`),
 };
 
 // Testimonials API
 export const testimonialsAPI = {
-  getAll: () => apiClient.get('/testimonials'),
+  getAll: () => apiClient.get('/testimonials/'),
 };
 
 // Payments API

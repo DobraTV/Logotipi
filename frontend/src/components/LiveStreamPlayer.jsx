@@ -112,49 +112,6 @@ const LiveStreamPlayer = ({ channel, embedUrl, isDemo = true, streamUrl }) => {
           </div>
         )}
         
-        {/* Overlay Controls */}
-        <div className=\"absolute inset-0 bg-black/30 opacity-0 hover:opacity-100 transition-opacity duration-300 flex items-center justify-center\">
-          <div className=\"flex items-center space-x-4\">
-            {!isPlaying ? (
-              <Button
-                onClick={handlePlay}
-                size=\"lg\"
-                className=\"bg-white/20 hover:bg-white/30 text-white border-white/50\"
-                disabled={isLoading || (isDemo && timeWatched >= maxDemoTime)}
-              >
-                {isLoading ? (
-                  <div className=\"animate-spin rounded-full h-6 w-6 border-b-2 border-white\" />
-                ) : (
-                  <Play className=\"w-6 h-6\" />
-                )}
-              </Button>
-            ) : (
-              <Button
-                onClick={handlePause}
-                size=\"lg\"
-                className=\"bg-white/20 hover:bg-white/30 text-white border-white/50\"
-              >
-                <Pause className=\"w-6 h-6\" />
-              </Button>
-            )}
-            
-            <Button
-              onClick={toggleMute}
-              size=\"lg\"
-              className=\"bg-white/20 hover:bg-white/30 text-white border-white/50\"
-            >
-              {isMuted ? <VolumeX className=\"w-6 h-6\" /> : <Volume2 className=\"w-6 h-6\" />}
-            </Button>
-            
-            <Button
-              onClick={() => videoRef.current?.requestFullscreen()}
-              size=\"lg\"
-              className=\"bg-white/20 hover:bg-white/30 text-white border-white/50\"
-            >
-              <Maximize className=\"w-6 h-6\" />
-            </Button>
-          </div>
-        </div>
         
         {/* Live Badge */}
         <div className=\"absolute top-4 left-4\">

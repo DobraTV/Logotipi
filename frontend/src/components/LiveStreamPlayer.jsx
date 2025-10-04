@@ -4,13 +4,16 @@ import { Button } from './ui/button';
 import { Badge } from './ui/badge';
 import { Play, Pause, Volume2, VolumeX, Maximize, Clock } from 'lucide-react';
 
-const LiveStreamPlayer = ({ channel, embedUrl, isDemo = true }) => {
+const LiveStreamPlayer = ({ channel, embedUrl, isDemo = true, streamUrl }) => {
   const iframeRef = useRef(null);
+  const videoRef = useRef(null);
   const [isPlaying, setIsPlaying] = useState(false);
   const [error, setError] = useState(null);
   const [timeWatched, setTimeWatched] = useState(0);
   const [maxDemoTime] = useState(30 * 60); // 30 minutes in seconds
   const [showPlayer, setShowPlayer] = useState(false);
+  const [isMuted, setIsMuted] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
 
   useEffect(() => {
     let interval;

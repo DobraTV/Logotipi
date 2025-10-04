@@ -35,7 +35,16 @@ const PaymentModal = ({ isOpen, onClose, selectedPackage, selectedProduct }) => 
     }
   };
 
-  const handlePayment = async () => {
+  const handlePaymentMethodSelect = (method) => {
+    setSelectedPaymentMethod(method);
+    if (method === PAYMENT_PROVIDERS.CARD) {
+      setCurrentStep('payment-form');
+    } else {
+      setCurrentStep('method-selection');
+    }
+  };
+
+  const handlePayment = async (cardData = null) => {
     if (!isAuthenticated) {
       toast({
         title: "Authentication Required",
@@ -52,33 +61,85 @@ const PaymentModal = ({ isOpen, onClose, selectedPackage, selectedProduct }) => 
       const successUrl = `${currentUrl}/payment-success?session_id={CHECKOUT_SESSION_ID}`;
       const cancelUrl = `${currentUrl}/payment-canceled`;
       
-      const requestData = {
+      const item = selectedPackage || selectedProduct;
+      const amount = item.price;
+      
+      const basePaymentData = {
+        amount,
+        currency: 'EUR',
         success_url: successUrl,
         cancel_url: cancelUrl,
+        metadata: {
+          payment_method: selectedPaymentMethod,
+          item_name: item.name,
+          item_type: selectedPackage ? 'subscription' : 'product'
+        }
       };
       
       if (selectedPackage) {
-        requestData.package_id = selectedPackage.id;
+        basePaymentData.package_id = selectedPackage.id;
       } else if (selectedProduct) {
-        requestData.product_id = selectedProduct.id;
-        requestData.quantity = 1;
+        basePaymentData.product_id = selectedProduct.id;
+        basePaymentData.quantity = 1;
       }
+
+      let response;
       
-      const response = await paymentsAPI.createCheckoutSession(requestData);
-      
-      // Redirect to Stripe Checkout
-      window.location.href = response.data.url;
+      switch (selectedPaymentMethod) {
+        case PAYMENT_PROVIDERS.STRIPE:
+          response = await paymentsAPI.createStripeCheckout(basePaymentData);
+          window.location.href = response.data.url;
+          break;
+          
+        case PAYMENT_PROVIDERS.PAYPAL:
+          response = await paymentsAPI.createPayPalPayment(basePaymentData);
+          window.location.href = response.data.approval_url;
+          break;
+          
+        case PAYMENT_PROVIDERS.CARD:
+          if (!cardData) {
+            throw new Error('Card data is required');
+          }
+          response = await paymentsAPI.createCardPayment({
+            ...basePaymentData,
+            card_data: cardData
+          });
+          
+          toast({
+            title: "Payment Successful!",
+            description: "Your payment has been processed successfully.",
+          });
+          
+          // Redirect to success page
+          setTimeout(() => {
+            window.location.href = `${currentUrl}/payment-success?payment_id=${response.data.payment_id}`;
+          }, 1000);
+          break;
+          
+        case PAYMENT_PROVIDERS.SANTANDER:
+          response = await paymentsAPI.createSantanderPayment(basePaymentData);
+          window.location.href = response.data.redirect_url;
+          break;
+          
+        default:
+          throw new Error('Unsupported payment method');
+      }
       
     } catch (error) {
       console.error('Payment error:', error);
       toast({
         title: "Payment Error",
-        description: error.response?.data?.detail || "Failed to initiate payment. Please try again.",
+        description: error.response?.data?.detail || "Failed to process payment. Please try again.",
         variant: "destructive",
       });
     } finally {
       setIsProcessing(false);
     }
+  };
+
+  const handleQuickPayment = async (method) => {
+    setSelectedPaymentMethod(method);
+    await handlePayment();
   };
 
   const item = selectedPackage || selectedProduct;

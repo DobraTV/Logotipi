@@ -74,6 +74,14 @@ export const testimonialsAPI = {
 export const paymentsAPI = {
   createCheckoutSession: (data) => apiClient.post('/payments/checkout/session', data),
   getCheckoutStatus: (sessionId) => apiClient.get(`/payments/checkout/status/${sessionId}`),
+  
+  // New payment methods
+  getAvailablePaymentMethods: (currency = 'EUR') => apiClient.get(`/payment-methods/available?currency=${currency}`),
+  createStripeCheckout: (data) => apiClient.post('/payment-methods/stripe/checkout', data),
+  createPayPalPayment: (data) => apiClient.post('/payment-methods/paypal/create', data),
+  createCardPayment: (data) => apiClient.post('/payment-methods/card/process', data),
+  createSantanderPayment: (data) => apiClient.post('/payment-methods/santander/create', data),
+  getPaymentStatus: (transactionId) => apiClient.get(`/payment-methods/transaction/${transactionId}/status`),
 };
 
 // Subscriptions API

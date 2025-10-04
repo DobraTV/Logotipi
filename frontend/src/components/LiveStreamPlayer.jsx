@@ -130,17 +130,16 @@ const LiveStreamPlayer = ({ channel, embedUrl, isDemo = true, streamUrl }) => {
           </div>
         )}
         
-        {/* Error Message */}
-        {error && (
-          <div className=\"absolute inset-0 bg-black/80 flex items-center justify-center\">
-            <div className=\"text-white text-center p-4\">
-              <p className=\"text-lg font-semibold mb-2\">⚠️ {error}</p>
-              {error.includes('Subscribe') && (
-                <Button className=\"bg-gradient-to-r from-red-600 to-orange-500 hover:from-red-700 hover:to-orange-600 text-white\">
-                  Subscribe Now
-                </Button>
-              )}
-            </div>
+        {/* Stop Button */}
+        {showPlayer && (
+          <div className=\"absolute bottom-4 right-4\">
+            <Button
+              onClick={handleStop}
+              size=\"sm\"
+              className=\"bg-black/70 hover:bg-black/90 text-white\"
+            >
+              Stop Stream
+            </Button>
           </div>
         )}
       </div>

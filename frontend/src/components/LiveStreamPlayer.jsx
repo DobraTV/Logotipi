@@ -31,94 +31,21 @@ const LiveStreamPlayer = ({ channel, embedUrl, isDemo = true, streamUrl }) => {
     return () => clearInterval(interval);
   }, [isPlaying, isDemo, maxDemoTime]);
 
-  const initializePlayer = async () => {
-    if (!videoRef.current || !streamUrl) return;
-
-    try {
-      setIsLoading(true);
-      setError(null);
-
-      // Check if browser supports HLS natively (Safari, iOS)
-      if (videoRef.current.canPlayType('application/vnd.apple.mpegurl')) {
-        console.log('Native HLS support detected');
-        videoRef.current.src = streamUrl;
-      } else {
-        // For other browsers, try to load HLS using native HTML5 video
-        // Most modern browsers now support HLS natively
-        console.log('Using HTML5 video for HLS stream');
-        videoRef.current.src = streamUrl;
-      }
-      
-      // Set video properties for better streaming
-      videoRef.current.crossOrigin = 'anonymous';
-      videoRef.current.preload = 'metadata';
-      
-      // Add error handling
-      videoRef.current.onerror = (e) => {
-        console.error('Video error:', e);
-        setError('Stream temporarily unavailable. Please try again.');
-        setIsLoading(false);
-      };
-      
-      videoRef.current.onloadstart = () => {
-        console.log('Stream loading started');
-      };
-      
-      videoRef.current.oncanplay = () => {
-        console.log('Stream ready to play');
-        setIsLoading(false);
-      };
-      
-      videoRef.current.load();
-      
-    } catch (err) {
-      console.error('Initialize player error:', err);
-      setError('Failed to initialize stream player');
-      setIsLoading(false);
-    }
-  };
-
-  const handlePlay = async () => {
-    if (!videoRef.current) return;
-    
+  const handlePlay = () => {
     if (timeWatched >= maxDemoTime && isDemo) {
       setError('Demo time limit reached (30 minutes). Subscribe to continue watching!');
       return;
     }
 
-    try {
-      if (!videoRef.current.src) {
-        await initializePlayer();
-      }
-      
-      await videoRef.current.play();
-      setIsPlaying(true);
-      setError(null);
-    } catch (err) {
-      setError('Failed to start playback');
-    }
-  };
-
-  const handlePause = () => {
-    if (videoRef.current) {
-      videoRef.current.pause();
-      setIsPlaying(false);
-    }
+    setShowPlayer(true);
+    setIsPlaying(true);
+    setError(null);
   };
 
   const handleStop = () => {
-    if (videoRef.current) {
-      videoRef.current.pause();
-      videoRef.current.currentTime = 0;
-      setIsPlaying(false);
-    }
-  };
-
-  const toggleMute = () => {
-    if (videoRef.current) {
-      videoRef.current.muted = !videoRef.current.muted;
-      setIsMuted(videoRef.current.muted);
-    }
+    setShowPlayer(false);
+    setIsPlaying(false);
+    setTimeWatched(0);
   };
 
   const formatTime = (seconds) => {

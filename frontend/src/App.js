@@ -14,6 +14,7 @@ import Products from "./pages/Products";
 import Channels from "./pages/Channels";
 import Contact from "./pages/Contact";
 import Support from "./pages/Support";
+import StreamTest from "./pages/StreamTest";
 import { Toaster } from "./components/ui/toaster";
 import { AuthProvider } from "./contexts/AuthContext";
 
